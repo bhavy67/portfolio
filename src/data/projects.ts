@@ -10,6 +10,7 @@ export const projects = [
   {
     id: 8,
     title: "Kairo",
+    tagline: "A calm investing desk for Indian investors on Zerodha",
     category: "Full Stack",
     description: "A calm personal investing desk for Indian investors on Zerodha — portfolio, NSE market summary, goal planning and true returns in one place. Fastify API with a nightly NSE data pipeline into Postgres, read-only Kite Connect OAuth, and a Next.js front end.",
     image: kairoImg,
@@ -31,6 +32,7 @@ export const projects = [
   {
     id: 9,
     title: "Parivar Panchang",
+    tagline: "A Gujarati panchang that remembers family dates by tithi",
     category: "Mobile",
     description: "A private, offline Gujarati panchang that remembers family dates by tithi — birthdays, varsi and anniversaries that move every year. Tithi and sunrise times are checked against Drik Panchang, and everything stays on the phone.",
     image: parivarPanchangImg,
@@ -51,7 +53,8 @@ export const projects = [
   },
   {
     id: 4,
-    title: "Splititt - Expense Splitter",
+    title: "Splititt",
+    tagline: "Offline-first group expense splitting with UPI settle-up",
     category: "Frontend",
     description: "An offline-first group expense splitter for trips, flatmates and dinners — five split modes, multi-currency, and a settle-up view that cuts the number of payments needed. No account and no backend: data lives on the device, installable as a PWA.",
     image: splitittImg,
@@ -72,7 +75,8 @@ export const projects = [
   },
   {
     id: 6,
-    title: "NextStop – Ahmedabad Metro",
+    title: "NextStop",
+    tagline: "Live Ahmedabad Metro train times that work offline",
     category: "Full Stack",
     description: "An offline-capable PWA for the Ahmedabad Metro — live train positions on a map, departure boards with countdowns, and a journey planner with fares and transfers, all computed client-side from the official GMRC timetable.",
     image: ahmedabadMetroImg,
@@ -94,6 +98,7 @@ export const projects = [
   {
     id: 7,
     title: "LockKaro",
+    tagline: "A private, local-first vault for life's paperwork",
     category: "Full Stack",
     description: "A private vault for life's paperwork — IDs, insurance, degrees, receipts — with expiry tracking, reminders and an activity timeline. A pluggable data layer runs fully offline-local or against a live Supabase backend.",
     image: lockKaroImg,
@@ -115,6 +120,7 @@ export const projects = [
   {
     id: 1,
     title: "Claude Dashboard",
+    tagline: "Local analytics for your Claude Code usage",
     category: "Full Stack",
     description: "A local analytics dashboard for Claude Code — token usage, cost, model distribution, activity heatmaps and searchable session history. All data stays on your machine.",
     image: claudeDashboardImg,
