@@ -1,6 +1,8 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import { HiMenu, HiX } from 'react-icons/hi';
+import { FiArrowDown } from 'react-icons/fi';
+import { personalInfo } from '../data/personal';
 import { useScrollPosition } from '../hooks/useCustomHooks';
 import ThemeSwitcher from './ThemeSwitcher';
 
@@ -154,13 +156,10 @@ const Navbar = () => {
   const isScrolled = scrollY > 50;
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Education', href: '#education' },
-    { name: 'Skills', href: '#skills' },
+    { name: 'Work', href: '#experience' },
     { name: 'Projects', href: '#projects' },
-    { name: 'Blogs', href: '#blogs' },
-    { name: 'Activity', href: '#activity' },
+    { name: 'Writing', href: '#blogs' },
+    { name: 'About', href: '#education' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -198,7 +197,7 @@ const Navbar = () => {
             <Logo onNavigate={() => scrollToSection('#home')} />
 
             {/* Desktop Navigation */}
-            <div className="hidden nav:flex items-center gap-8">
+            <div className="hidden nav:flex items-center gap-7">
               {navLinks.map((link, index) => (
                 <motion.a
                   key={link.name}
@@ -216,6 +215,18 @@ const Navbar = () => {
                   {link.name}
                 </motion.a>
               ))}
+
+              <motion.a
+                href={personalInfo.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold border border-dark-200 dark:border-dark-700 bg-white/70 dark:bg-dark-800/70 text-dark-900 dark:text-white hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: navLinks.length * 0.1 }}
+              >
+                Résumé <FiArrowDown aria-hidden="true" />
+              </motion.a>
 
               {/* Theme Switcher */}
               <ThemeSwitcher />
@@ -282,6 +293,15 @@ const Navbar = () => {
                 {link.name}
               </motion.a>
             ))}
+            <a
+              href={personalInfo.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-lg font-semibold bg-primary-600 text-on-primary hover:bg-primary-700 transition-colors"
+              onClick={() => setIsOpen(false)}
+            >
+              Résumé <FiArrowDown aria-hidden="true" />
+            </a>
           </div>
         </motion.div>
       </motion.div>

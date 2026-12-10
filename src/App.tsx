@@ -8,7 +8,7 @@ import Experience from './sections/Experience';
 import Education from './sections/Education';
 import Skills from './sections/Skills';
 import Projects from './sections/Projects';
-import ActivityAndMusic from './sections/ActivityAndMusic';
+import GitHubActivity from './sections/GitHubActivity';
 import Blogs from './sections/Blogs';
 import Contact from './sections/Contact';
 
@@ -30,7 +30,7 @@ function App() {
           <Skills />
           <Projects />
           <Blogs />
-          <ActivityAndMusic />
+          <GitHubActivity />
           <Contact />
         </main>
         <Footer />

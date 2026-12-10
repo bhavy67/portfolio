@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useDragControls, useReducedMotion } from 'framer-motion';
+import type { PanInfo } from 'framer-motion';
 import { FiArrowUpRight, FiChevronLeft, FiChevronRight, FiGithub, FiX } from 'react-icons/fi';
 import type { projects } from '../data/projects';
 
@@ -21,7 +22,13 @@ const ProjectDialog = ({ project, position, total, onClose, onPrev, onNext }: Pr
   const reduceMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dragControls = useDragControls();
   const isOpen = project !== null;
+
+  // Mobile bottom sheet: pulling the handle down far or fast enough dismisses it.
+  const onDragEnd = (_: unknown, info: PanInfo) => {
+    if (info.offset.y > 120 || info.velocity.y > 600) onClose();
+  };
 
   // Lock page scroll while open; pad for the scrollbar so the page doesn't shift.
   useEffect(() => {
@@ -30,9 +37,14 @@ const ProjectDialog = ({ project, position, total, onClose, onPrev, onNext }: Pr
     const scrollbar = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = 'hidden';
     if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
+    // The page behind is unreachable for screen readers and pointer/keyboard
+    // while the dialog is open (aria-modal alone is not honoured everywhere).
+    const root = document.getElementById('root');
+    root?.setAttribute('inert', '');
     return () => {
       document.body.style.overflow = overflow;
       document.body.style.paddingRight = paddingRight;
+      root?.removeAttribute('inert');
     };
   }, [isOpen]);
 
@@ -94,8 +106,23 @@ const ProjectDialog = ({ project, position, total, onClose, onPrev, onNext }: Pr
             animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+            drag={reduceMotion ? false : 'y'}
+            dragControls={dragControls}
+            dragListener={false}
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0, bottom: 0.7 }}
+            onDragEnd={onDragEnd}
             className="relative w-full sm:max-w-3xl max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl bg-white dark:bg-dark-900 border border-dark-200 dark:border-dark-700 shadow-2xl"
           >
+            {/* Drag handle — mobile bottom sheet only */}
+            <div
+              className="sm:hidden flex justify-center pt-2 pb-1 touch-none cursor-grab active:cursor-grabbing bg-white dark:bg-dark-900"
+              onPointerDown={(e) => dragControls.start(e)}
+              aria-hidden="true"
+            >
+              <span className="w-10 h-1.5 rounded-full bg-dark-300 dark:bg-dark-600" />
+            </div>
+
             {/* Top bar — sticky so close/prev/next stay reachable while scrolling */}
             <div className="sticky top-0 z-10 flex items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-white/80 dark:bg-dark-900/80 backdrop-blur-md border-b border-dark-100 dark:border-dark-800">
               <div className="flex items-center gap-1">
@@ -146,7 +173,7 @@ const ProjectDialog = ({ project, position, total, onClose, onPrev, onNext }: Pr
                   />
                 </div>
 
-                <div className="px-4 sm:px-8 pt-6 pb-8">
+                <div className="px-4 sm:px-8 pt-6 pb-[max(2rem,env(safe-area-inset-bottom))]">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-dark-500 dark:text-dark-400 mb-2">
                     <span className="text-primary-600 dark:text-primary-400">{project.category}</span>
                     <span aria-hidden="true">·</span>
