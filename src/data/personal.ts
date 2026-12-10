@@ -45,7 +45,6 @@ import {
   SiWebpack,
   SiZod,
 } from 'react-icons/si';
-import resumePdf from '../assets/BhavyLadani_SoftwareDeveloper.pdf';
 
 // Personal Information - Now sourced from central config
 export const personalInfo = {
@@ -65,7 +64,8 @@ export const personalInfo = {
     label: personalConfig.personal.availability.label,
     responseTime: personalConfig.personal.availability.responseTime,
   },
-  resumeUrl: resumePdf, // Using imported PDF from assets
+  // Served from public/ so the URL stays stable when the PDF is updated
+  resumeUrl: '/BhavyLadani_SoftwareDeveloper.pdf',
   website: personalConfig.contact.website,
   social: {
     github: personalConfig.social.github.url,

@@ -1,20 +1,20 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
+const terminalLines = [
+  '> initializing portfolio...',
+  '> loading assets...',
+  '> compiling components...',
+  '> fetching projects...',
+  '> fetching blogs...',
+  '> configuring theme...',
+  '> preparing experience...',
+  '> almost there...',
+];
+
 const Loader = () => {
   const [progress, setProgress] = useState(0);
   const [lines, setLines] = useState<string[]>([]);
-
-  const terminalLines = [
-    '> initializing portfolio...',
-    '> loading assets...',
-    '> compiling components...',
-    '> fetching projects...',
-    '> fetching blogs...',
-    '> configuring theme...',
-    '> preparing experience...',
-    '> almost there...',
-  ];
 
   useEffect(() => {
     let lineIndex = 0;

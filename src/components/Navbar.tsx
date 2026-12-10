@@ -5,6 +5,9 @@ import { useScrollPosition } from '../hooks/useCustomHooks';
 import ThemeSwitcher from './ThemeSwitcher';
 
 const SCRAMBLE_CHARS = 'abcdefghijklmnopqrstuvwxyz';
+const full = 'bhavy';
+// Humanized — b is slow (thinking), h-a-v quick burst, y slightly hesitant
+const charDelays = [220, 340, 415, 478, 560];
 
 const Logo = ({ onNavigate }: { onNavigate: () => void }) => {
   const [typed, setTyped] = useState('');
@@ -14,9 +17,6 @@ const Logo = ({ onNavigate }: { onNavigate: () => void }) => {
   const [display, setDisplay] = useState('');
   const scrambleInterval = useRef<ReturnType<typeof setInterval> | null>(null);
   const isTypingDone = useRef(false);
-  const full = 'bhavy';
-  // Humanized — b is slow (thinking), h-a-v quick burst, y slightly hesitant
-  const charDelays = [220, 340, 415, 478, 560];
 
   // Boot sequence: type → cursor blinks → cursor fades → status dot appears
   useEffect(() => {
