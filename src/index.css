@@ -183,3 +183,12 @@ html.mono img:hover,
 html.mono .group:hover img {
   filter: none;
 }
+
+/* First-visit intro (components/Intro.tsx) */
+@keyframes introSlash {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes introBlink {
+  50% { opacity: 0; }
+}

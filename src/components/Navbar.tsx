@@ -78,6 +78,7 @@ const Logo = ({ onNavigate }: { onNavigate: () => void }) => {
     <div className="flex items-center gap-2.5">
       <motion.a
         href="#home"
+        data-intro-target
         onClick={(e) => { e.preventDefault(); onNavigate(); }}
         whileTap={{ scale: 0.95 }}
         onHoverStart={startScramble}
