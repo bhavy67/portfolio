@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
@@ -7,6 +7,13 @@ import ProjectDialog from '../components/ProjectDialog';
 import type { Project } from '../components/ProjectDialog';
 
 const STACK_PREVIEW = 3;
+const HASH_PREFIX = '#project-';
+
+const indexFromHash = (hash: string) => {
+  if (!hash.startsWith(HASH_PREFIX)) return null;
+  const i = projects.findIndex((p) => p.slug === hash.slice(HASH_PREFIX.length));
+  return i === -1 ? null : i;
+};
 
 type CardProps = {
   project: Project;
@@ -16,9 +23,11 @@ type CardProps = {
 };
 
 const ProjectCard = ({ project, index, onOpen, buttonRef }: CardProps) => {
-  // Cursor-following highlight: write the pointer position into CSS variables
-  // instead of React state, so moving the mouse never re-renders the card.
-  const onPointerMove = (e: MouseEvent<HTMLButtonElement>) => {
+  const taglineId = useId();
+
+  // Cursor-following highlight: the pointer position goes into CSS variables
+  // rather than React state, so moving the mouse never re-renders the card.
+  const onPointerMove = (e: MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
     e.currentTarget.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
@@ -26,86 +35,152 @@ const ProjectCard = ({ project, index, onOpen, buttonRef }: CardProps) => {
 
   return (
     <motion.li
+      className="flex"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
     >
-      <button
-        ref={buttonRef}
-        type="button"
-        onClick={onOpen}
+      {/*
+        Card = article with a real heading. The title's <button> is "stretched"
+        over the whole card (after:inset-0), so the full card is clickable while
+        the accessible name stays just the title, and headings remain navigable.
+      */}
+      <article
         onMouseMove={onPointerMove}
-        aria-haspopup="dialog"
-        className="group relative w-full h-full text-left flex flex-col rounded-3xl p-2 bg-white dark:bg-dark-800/70 border border-dark-200 dark:border-dark-700/80 transition-all duration-300 hover:-translate-y-1 hover:border-primary-400/60 dark:hover:border-primary-500/40 hover:shadow-[0_20px_50px_-20px_rgb(var(--tw-primary-500)/0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-dark-900"
+        className="group relative flex flex-col w-full rounded-3xl p-2 bg-white dark:bg-dark-800/70 border border-dark-200 dark:border-dark-700/80 transition-[transform,box-shadow,border-color] duration-300 ease-out can-hover:hover:-translate-y-1 can-hover:hover:border-primary-400/60 dark:can-hover:hover:border-primary-500/40 can-hover:hover:shadow-[0_20px_50px_-20px_rgb(var(--tw-primary-500)/0.35)] active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-500 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-white dark:has-[:focus-visible]:ring-offset-dark-900"
       >
-        {/* Spotlight */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-300 can-hover:group-hover:opacity-100"
           style={{
             background:
               'radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 0%), rgb(var(--tw-primary-500) / 0.10), transparent 45%)',
           }}
         />
 
-        <span className="relative block overflow-hidden rounded-2xl bg-dark-900 aspect-[3/2]">
+        <div className="relative overflow-hidden rounded-2xl bg-dark-100 dark:bg-dark-900 aspect-[3/2]">
           <img
             src={project.image}
             alt=""
+            width={1536}
+            height={1024}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            className="w-full h-full object-cover transition-transform duration-700 ease-out can-hover:group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:transform-none"
           />
-        </span>
+        </div>
 
-        <span className="relative flex flex-col flex-1 px-3 pt-4 pb-3">
-          <span className="flex items-start justify-between gap-3">
-            <span className="min-w-0">
-              <span className="block text-lg font-semibold tracking-tight text-dark-900 dark:text-white">
-                {project.title}
-              </span>
-              <span className="mt-1 block text-sm text-dark-600 dark:text-dark-400 leading-snug">
+        <div className="flex flex-col flex-1 px-3 pt-4 pb-3">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h3 className="text-lg font-semibold tracking-tight text-dark-900 dark:text-white">
+                <button
+                  ref={buttonRef}
+                  type="button"
+                  onClick={onOpen}
+                  aria-haspopup="dialog"
+                  aria-describedby={taglineId}
+                  className="text-left truncate max-w-full focus:outline-none after:absolute after:inset-0 after:z-10 after:rounded-3xl after:content-['']"
+                >
+                  {project.title}
+                </button>
+              </h3>
+              <p id={taglineId} className="mt-1 text-sm leading-snug text-dark-600 dark:text-dark-400 line-clamp-2">
                 {project.tagline}
-              </span>
-            </span>
+              </p>
+            </div>
             <span
               aria-hidden="true"
-              className="shrink-0 grid place-items-center w-9 h-9 rounded-full border border-dark-200 dark:border-dark-600 text-dark-600 dark:text-dark-300 transition-all duration-300 group-hover:bg-primary-600 group-hover:border-primary-600 group-hover:text-on-primary group-hover:rotate-45"
+              className="shrink-0 grid place-items-center w-9 h-9 rounded-full border border-dark-200 dark:border-dark-600 text-dark-600 dark:text-dark-300 transition-[transform,background-color,border-color,color] duration-300 can-hover:group-hover:bg-primary-600 can-hover:group-hover:border-primary-600 can-hover:group-hover:text-on-primary can-hover:group-hover:rotate-45 motion-reduce:transform-none"
             >
               <FiArrowUpRight size={16} />
             </span>
-          </span>
+          </div>
 
-          <span className="mt-auto pt-5 flex items-center justify-between gap-3 text-xs text-dark-500 dark:text-dark-400">
+          <div className="mt-auto pt-5 flex items-center justify-between gap-3 text-xs text-dark-500 dark:text-dark-400">
             <span className="truncate">
+              <span className="sr-only">Built with </span>
               {project.technologies.slice(0, STACK_PREVIEW).join(' · ')}
-              {project.technologies.length > STACK_PREVIEW && ` · +${project.technologies.length - STACK_PREVIEW}`}
+              {project.technologies.length > STACK_PREVIEW && (
+                <span aria-label={`and ${project.technologies.length - STACK_PREVIEW} more`}>
+                  {` · +${project.technologies.length - STACK_PREVIEW}`}
+                </span>
+              )}
             </span>
             <span className="shrink-0 tabular-nums">{project.date}</span>
-          </span>
-        </span>
-      </button>
+          </div>
+        </div>
+      </article>
     </motion.li>
   );
 };
 
 const Projects = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  // Deep link: /#project-kairo opens that project straight away.
+  const [openIndex, setOpenIndex] = useState<number | null>(() =>
+    typeof window === 'undefined' ? null : indexFromHash(window.location.hash),
+  );
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const pushedHistory = useRef(false);
+
+  const writeHash = (index: number, mode: 'push' | 'replace') => {
+    const url = `${window.location.pathname}${window.location.search}${HASH_PREFIX}${projects[index].slug}`;
+    if (mode === 'push') window.history.pushState({ projectDialog: true }, '', url);
+    else window.history.replaceState(window.history.state, '', url);
+  };
+
+  const open = (index: number) => {
+    setOpenIndex(index);
+    writeHash(index, 'push');
+    pushedHistory.current = true;
+  };
 
   const close = useCallback(() => {
     const returnTo = openIndex;
     setOpenIndex(null);
-    // Return focus to the card for the project that was showing (it may differ
-    // from the one clicked if the user paged through with prev/next).
+    if (pushedHistory.current) {
+      // We added the history entry, so step back over it: the Back button and
+      // the close button then behave the same way.
+      pushedHistory.current = false;
+      window.history.back();
+    } else {
+      // Arrived via a shared link: drop the hash without leaving the page.
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}#projects`);
+    }
     if (returnTo !== null) requestAnimationFrame(() => cardRefs.current[returnTo]?.focus({ preventScroll: true }));
   }, [openIndex]);
-  const prev = useCallback(
-    () => setOpenIndex((i) => (i === null ? i : (i - 1 + projects.length) % projects.length)),
-    [],
-  );
-  const next = useCallback(() => setOpenIndex((i) => (i === null ? i : (i + 1) % projects.length)), []);
+
+  const step = useCallback((delta: number) => {
+    setOpenIndex((i) => {
+      if (i === null) return i;
+      const nextIndex = (i + delta + projects.length) % projects.length;
+      writeHash(nextIndex, 'replace');
+      return nextIndex;
+    });
+  }, []);
+  const prev = useCallback(() => step(-1), [step]);
+  const next = useCallback(() => step(1), [step]);
+
+  // Browser Back / Forward: keep the dialog in sync with the URL.
+  useEffect(() => {
+    const onPop = () => {
+      const i = indexFromHash(window.location.hash);
+      if (i === null) pushedHistory.current = false;
+      setOpenIndex(i);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  // Opened from a shared link: bring the section into view behind the dialog.
+  useEffect(() => {
+    if (openIndex !== null && !pushedHistory.current) {
+      document.getElementById('projects')?.scrollIntoView({ block: 'start' });
+    }
+    // Only on first mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <section id="projects" className="section-container">
@@ -135,7 +210,7 @@ const Projects = () => {
             key={project.id}
             project={project}
             index={index}
-            onOpen={() => setOpenIndex(index)}
+            onOpen={() => open(index)}
             buttonRef={(el) => {
               cardRefs.current[index] = el;
             }}
@@ -156,7 +231,7 @@ const Projects = () => {
           rel="noopener noreferrer"
           className="btn-secondary inline-flex items-center gap-2"
         >
-          <FiGithub />
+          <FiGithub aria-hidden="true" />
           More on GitHub
         </a>
       </motion.div>

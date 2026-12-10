@@ -92,5 +92,8 @@ export default {
   plugins: [
     // `mono:` variant — styles that apply only in the Ink / Chalk themes
     ({ addVariant }) => addVariant('mono', 'html.mono &'),
+    // `can-hover:` — only on devices with a real hover pointer, so touch
+    // screens don't get "stuck" hover states after a tap.
+    ({ addVariant }) => addVariant('can-hover', '@media (hover: hover) and (pointer: fine)'),
   ],
 }
