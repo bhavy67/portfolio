@@ -11,11 +11,11 @@ Bhavy Ladani is a Product Engineer currently working at Anblicks Inc. as Softwar
 
 ## Projects
 
-- [Ahmedabad Metro Tracker](https://ahmedabad-metro-tracker.vercel.app/): Live PWA for the GMRC Ahmedabad Metro — real-time train positions on a MapLibre map, journey planner with fare and transfer details, offline support
-- [Fixitt](https://fixitt.vercel.app/): 40+ privacy-first browser-based file tools — PDF, image, OCR, and data utilities, fully offline-capable as a PWA
-- [LockKaro](https://lockkaro.vercel.app): Private document vault built with Next.js 15 and Supabase — IDs, insurance, degrees with expiry tracking and reminders
-- [Splititt](https://splititt.vercel.app/): Group expense splitter with real-time Supabase sync and optimized settlement suggestions
-- [Life In Weeks](https://gridoflife.vercel.app): Life visualization as a scrollable grid of weeks — pin memories, define eras, download as phone wallpaper
+- [Kairo](https://kairo-demo.bhavyladani.in): Personal investing desk for Indian investors on Zerodha — portfolio, nightly NSE market summary, goal planning, XIRR and FY-wise realised gains. Next.js, Fastify, Postgres ([source](https://github.com/bhavy67/Kairo))
+- [Parivar Panchang](https://panchang.bhavyladani.in): Private, offline Gujarati panchang that remembers family dates by tithi and sends reminders — PWA and Android, no account ([source](https://github.com/bhavy67/pocket-panchang))
+- [LockKaro](https://lockkaro.bhavyladani.in): Private document vault built with Next.js 15 and Supabase — IDs, insurance, degrees with expiry tracking and reminders
+- [Ahmedabad Metro Tracker](https://metro.bhavyladani.in): Offline PWA for the Ahmedabad Metro — live train positions on a MapLibre map, journey planner with fares and transfers
+- [Fixitt](https://fixit.bhavyladani.in): 40+ privacy-first browser-based file tools — PDF, image, OCR and data utilities, fully offline-capable as a PWA
 - [Claude Dashboard](https://github.com/bhavy67/claude-dashboard): Local analytics dashboard for Claude Code token usage and session history — nothing leaves your machine
 
 ## Writing
