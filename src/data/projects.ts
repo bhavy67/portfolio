@@ -72,7 +72,7 @@ export const projects = [
   },
   {
     id: 6,
-    title: "Ahmedabad Metro Tracker",
+    title: "NextStop – Ahmedabad Metro",
     category: "Full Stack",
     description: "An offline-capable PWA for the Ahmedabad Metro — live train positions on a map, departure boards with countdowns, and a journey planner with fares and transfers, all computed client-side from the official GMRC timetable.",
     image: ahmedabadMetroImg,

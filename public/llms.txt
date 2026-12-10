@@ -14,7 +14,7 @@ Bhavy Ladani is a Product Engineer currently working at Anblicks Inc. as Softwar
 - [Kairo](https://kairo-demo.bhavyladani.in): Personal investing desk for Indian investors on Zerodha — portfolio, nightly NSE market summary, goal planning, XIRR and FY-wise realised gains. Next.js, Fastify, Postgres ([source](https://github.com/bhavy67/Kairo))
 - [Parivar Panchang](https://panchang.bhavyladani.in): Private, offline Gujarati panchang that remembers family dates by tithi and sends reminders — PWA and Android, no account ([source](https://github.com/bhavy67/pocket-panchang))
 - [Splititt](https://splititt.bhavyladani.in): Offline-first group expense splitter — five split modes, multi-currency, simplified settle-up; no account, no backend ([source](https://github.com/bhavy67/expense-splitter))
-- [Ahmedabad Metro Tracker](https://metro.bhavyladani.in): Offline PWA for the Ahmedabad Metro — live train positions on a MapLibre map, journey planner with fares and transfers
+- [NextStop – Ahmedabad Metro](https://metro.bhavyladani.in): Offline PWA for the Ahmedabad Metro — live train positions on a MapLibre map, journey planner with fares and transfers
 - [LockKaro](https://lockkaro.bhavyladani.in): Private document vault built with Next.js 15 and Supabase — IDs, insurance, degrees with expiry tracking and reminders ([source](https://github.com/bhavy67/Lockrr))
 - [Claude Dashboard](https://github.com/bhavy67/claude-dashboard): Local analytics dashboard for Claude Code token usage and session history — nothing leaves your machine
 
