@@ -2,7 +2,7 @@ import kairoImg from '../assets/kairo.png';
 import parivarPanchangImg from '../assets/parivar-panchang.png';
 import splitittImg from '../assets/splititt.png';
 import ahmedabadMetroImg from '../assets/ahmedabad-metro-tracker.png';
-import fixittImg from '../assets/fixitt.png';
+import lockKaroImg from '../assets/lockkaro.png';
 import claudeDashboardImg from '../assets/claude-dashboard.png';
 
 // Projects Data — keep this list at 6. Order = display order.
@@ -92,24 +92,24 @@ export const projects = [
     featured: true,
   },
   {
-    id: 3,
-    title: "Fixitt - 40+ File Tools",
-    category: "Frontend",
-    description: "40+ privacy-first file tools that run entirely in the browser — PDF manipulation, image conversion, OCR and data utilities. Your files never leave the tab.",
-    image: fixittImg,
-    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "PWA"],
+    id: 7,
+    title: "LockKaro",
+    category: "Full Stack",
+    description: "A private vault for life's paperwork — IDs, insurance, degrees, receipts — with expiry tracking, reminders and an activity timeline. A pluggable data layer runs fully offline-local or against a live Supabase backend.",
+    image: lockKaroImg,
+    technologies: ["Next.js 15", "TypeScript", "Supabase", "Tailwind CSS", "Zustand", "TanStack Query"],
     features: [
-      "PDF tools: merge, split, extract, rotate, compress, encrypt, redact, and watermark",
-      "Format conversion: PDF to image, Markdown/HTML/EPUB to PDF, and more",
-      "Image processing: resize, convert formats, and Base64 encoding",
-      "Data tools: JSON formatter and CSV converter",
-      "OCR — extract text from scanned documents, all client-side",
-      "Command palette for instant tool discovery; fully offline-capable as a PWA",
+      "Drag-and-drop document vault with grid/list views, PDF & image preview, and categorization",
+      "Dashboard with storage usage, category breakdown, and recent activity",
+      "Tags, collections, saved filters, and debounced search",
+      "Visual timeline and expiry reminders (Soon/Later/Expired) with live badge counts",
+      "Global command palette (⌘K) and full keyboard shortcuts",
+      "Client-side text extraction (PDF.js + Tesseract OCR) — nothing leaves the browser",
     ],
-    liveUrl: "https://fixit.bhavyladani.in",
+    liveUrl: "https://lockkaro.bhavyladani.in",
     liveLabel: "Live Demo",
-    githubUrl: "",
-    date: "2025",
+    githubUrl: "https://github.com/bhavy67/Lockrr",
+    date: "2026",
     featured: true,
   },
   {
