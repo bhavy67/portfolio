@@ -23,7 +23,7 @@
   "contact": {
     "email": "bhavy.ladani6701@gmail.com",
     "phone": "+918780822212",
-    "website": "https://bhavyladani.vercel.app"
+    "website": "https://www.bhavyladani.in"
   },
   "social": {
     "github": {
@@ -52,9 +52,9 @@
     }
   },
   "assets": {
-    "resume": "/src/assets/BhavyLadani_SoftwareDeveloper.pdf",
+    "resume": "/BhavyLadani_SoftwareDeveloper.pdf",
     "profileImage": "/src/assets/Bhavy_Ladani_Profile_image.jpg",
-    "ogImage": "https://bhavyladani.vercel.app/og-image.jpg"
+    "ogImage": "https://www.bhavyladani.in/og-image.jpg"
   },
   "meta": {
     "siteTitle": "Bhavy Ladani - Full Stack Software Developer | Portfolio",

@@ -6,8 +6,8 @@
 
 Bhavy Ladani is a Product Engineer currently working at Anblicks Inc. as Software Developer 2 (June 2024 – present). Previously at Weboccult Technologies (August 2022 – May 2024) and Codeflash Infotech (internship, 2022). He holds a B.Tech in Computer Science from Gujarat Technological University (2019–2023, 8.54 GPA).
 
-- [Portfolio](https://bhavyladani.vercel.app): Main site with projects, experience, writing, and contact
-- [Resume](https://bhavyladani.vercel.app/BhavyLadani_SoftwareDeveloper.pdf): Full CV / PDF
+- [Portfolio](https://www.bhavyladani.in): Main site with projects, experience, writing, and contact
+- [Resume](https://www.bhavyladani.in/BhavyLadani_SoftwareDeveloper.pdf): Full CV / PDF
 
 ## Projects
 

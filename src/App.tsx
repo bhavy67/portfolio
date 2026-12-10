@@ -1,5 +1,5 @@
 import { usePageLoader } from './hooks/useCustomHooks';
-import { ThemeProvider } from './context/ThemeContext';
+import { ThemeProvider } from './context/ThemeProvider';
 import Loader from './components/Loader';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
