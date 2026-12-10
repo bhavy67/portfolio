@@ -78,7 +78,6 @@ const Logo = ({ onNavigate }: { onNavigate: () => void }) => {
     <div className="flex items-center gap-2.5">
       <motion.a
         href="#home"
-        data-intro-target
         onClick={(e) => { e.preventDefault(); onNavigate(); }}
         whileTap={{ scale: 0.95 }}
         onHoverStart={startScramble}
@@ -87,6 +86,7 @@ const Logo = ({ onNavigate }: { onNavigate: () => void }) => {
       >
         {/* The slash — slides in first, anchors the mark */}
         <motion.span
+          data-intro-target
           className="font-mono text-xl font-bold gradient-text leading-none pr-[1px]"
           initial={{ opacity: 0, x: -10 }}
           animate={{ opacity: 1, x: 0 }}
