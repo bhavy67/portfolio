@@ -1,6 +1,6 @@
 import kairoImg from '../assets/kairo.png';
 import parivarPanchangImg from '../assets/parivar-panchang.png';
-import lockKaroImg from '../assets/lockkaro.png';
+import splitittImg from '../assets/splititt.png';
 import ahmedabadMetroImg from '../assets/ahmedabad-metro-tracker.png';
 import fixittImg from '../assets/fixitt.png';
 import claudeDashboardImg from '../assets/claude-dashboard.png';
@@ -50,23 +50,23 @@ export const projects = [
     featured: true,
   },
   {
-    id: 7,
-    title: "LockKaro",
-    category: "Full Stack",
-    description: "A private vault for life's paperwork — IDs, insurance, degrees, receipts — with expiry tracking, reminders and an activity timeline. A pluggable data layer runs fully offline-local or against a live Supabase backend.",
-    image: lockKaroImg,
-    technologies: ["Next.js 15", "TypeScript", "Supabase", "Tailwind CSS", "Zustand", "TanStack Query"],
+    id: 4,
+    title: "Splititt - Expense Splitter",
+    category: "Frontend",
+    description: "An offline-first group expense splitter for trips, flatmates and dinners — five split modes, multi-currency, and a settle-up view that cuts the number of payments needed. No account and no backend: data lives on the device, installable as a PWA.",
+    image: splitittImg,
+    technologies: ["React 19", "TypeScript", "Tailwind CSS", "Zustand", "Recharts", "PWA"],
     features: [
-      "Drag-and-drop document vault with grid/list views, PDF & image preview, and categorization",
-      "Dashboard with storage usage, category breakdown, and recent activity",
-      "Tags, collections, saved filters, and debounced search",
-      "Visual timeline and expiry reminders (Soon/Later/Expired) with live badge counts",
-      "Global command palette (⌘K) and full keyboard shortcuts",
-      "Client-side text extraction (PDF.js + Tesseract OCR) — nothing leaves the browser",
+      "Split equally, by shares, by percentage, by exact amounts, or item by item from a bill",
+      "Rounding remainders absorbed so every split sums exactly to the expense total",
+      "Greedy debt simplification that reduces the number of settle-up transactions",
+      "Multi-currency expenses (9 currencies) with per-expense exchange rates",
+      "Settle via UPI QR, payment tracking, spending analytics, and reusable expense templates",
+      "Offline-first PWA with localStorage persistence, receipt photos, and CSV / JSON export",
     ],
-    liveUrl: "https://lockkaro.bhavyladani.in",
+    liveUrl: "https://splititt.bhavyladani.in",
     liveLabel: "Live Demo",
-    githubUrl: "https://github.com/bhavy67/Lockrr",
+    githubUrl: "https://github.com/bhavy67/expense-splitter",
     date: "2026",
     featured: true,
   },
