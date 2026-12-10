@@ -91,26 +91,3 @@ export const useWindowSize = () => {
   return windowSize;
 };
 
-// Hook for loading state (for initial page load)
-export const usePageLoader = (duration: number = 2000) => {
-  const [isLoading, setIsLoading] = useState(() => {
-    if (typeof window !== 'undefined') {
-      const hasLoaded = sessionStorage.getItem('hasLoaded');
-      return !hasLoaded;
-    }
-    return true;
-  });
-
-  useEffect(() => {
-    if (isLoading) {
-      const timer = setTimeout(() => {
-        setIsLoading(false);
-        sessionStorage.setItem('hasLoaded', 'true');
-      }, duration);
-
-      return () => clearTimeout(timer);
-    }
-  }, [isLoading, duration]);
-
-  return isLoading;
-};

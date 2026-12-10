@@ -1,6 +1,5 @@
-import { usePageLoader } from './hooks/useCustomHooks';
 import { ThemeProvider } from './context/ThemeProvider';
-import Loader from './components/Loader';
+import Intro from './components/Intro';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Hero from './sections/Hero';
@@ -13,12 +12,6 @@ import Blogs from './sections/Blogs';
 import Contact from './sections/Contact';
 
 function App() {
-  const isLoading = usePageLoader(2500);
-
-  if (isLoading) {
-    return <Loader />;
-  }
-
   return (
     <ThemeProvider>
       <div className="min-h-screen overflow-x-hidden">
@@ -35,6 +28,7 @@ function App() {
         </main>
         <Footer />
       </div>
+      <Intro />
     </ThemeProvider>
   );
 }
