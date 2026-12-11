@@ -200,10 +200,11 @@ const Navbar = () => {
   const active = useActiveSection();
 
   const navLinks = [
+    // Same order as the sections on the page
     { name: 'Work', href: '#experience' },
+    { name: 'About', href: '#education' },
     { name: 'Projects', href: '#projects' },
     { name: 'Writing', href: '#blogs' },
-    { name: 'About', href: '#education' },
     { name: 'Contact', href: '#contact' },
   ];
 
