@@ -5,6 +5,7 @@ import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
 import { projects } from '../data/projects';
 import ProjectDialog from '../components/ProjectDialog';
 import type { Project } from '../components/ProjectDialog';
+import { revealIn, reveal, STAGGER } from '../lib/motion';
 
 const STACK_PREVIEW = 3;
 const HASH_PREFIX = '#project-';
@@ -36,10 +37,8 @@ const ProjectCard = ({ project, index, onOpen, buttonRef }: CardProps) => {
   return (
     <motion.li
       className="flex"
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      {...revealIn}
+      transition={reveal((index % 3) * STAGGER)}
     >
       {/*
         Card = article with a real heading. The title's <button> is "stretched"
@@ -67,7 +66,7 @@ const ProjectCard = ({ project, index, onOpen, buttonRef }: CardProps) => {
             height={1024}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover transition-transform duration-700 ease-out can-hover:group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:transform-none"
+            className="w-full h-full object-cover transition-transform duration-700 ease-soft can-hover:group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:transform-none"
           />
         </div>
 
@@ -187,18 +186,15 @@ const Projects = () => {
       <div className="text-center mb-12 md:mb-16">
         <motion.h2
           className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          {...revealIn}
+          transition={reveal()}
         >
           Featured <span className="gradient-text">Projects</span>
         </motion.h2>
         <motion.p
           className="text-dark-600 dark:text-dark-400 text-base sm:text-lg max-w-2xl mx-auto px-4"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
+          {...revealIn}
+          transition={reveal(0.08)}
         >
           Products I've designed, built and shipped. Open one for the details.
         </motion.p>
@@ -220,10 +216,8 @@ const Projects = () => {
 
       <motion.div
         className="text-center mt-12"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.2 }}
+        {...revealIn}
+        transition={reveal(0.16)}
       >
         <a
           href="https://github.com/bhavy67"

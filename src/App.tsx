@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeProvider';
 import Intro from './components/Intro';
 import Navbar from './components/Navbar';
@@ -14,21 +15,24 @@ import Contact from './sections/Contact';
 function App() {
   return (
     <ThemeProvider>
-      <div className="min-h-screen overflow-x-hidden">
-        <Navbar />
-        <main className="overflow-x-hidden">
-          <Hero />
-          <Experience />
-          <Education />
-          <Skills />
-          <Projects />
-          <Blogs />
-          <GitHubActivity />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
-      <Intro />
+      {/* Visitors who ask for reduced motion get fades only: transforms are skipped site-wide */}
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen overflow-x-hidden">
+          <Navbar />
+          <main className="overflow-x-hidden">
+            <Hero />
+            <Experience />
+            <Education />
+            <Skills />
+            <Projects />
+            <Blogs />
+            <GitHubActivity />
+            <Contact />
+          </main>
+          <Footer />
+        </div>
+        <Intro />
+      </MotionConfig>
     </ThemeProvider>
   );
 }

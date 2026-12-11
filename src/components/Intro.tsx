@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { introWillPlay, markIntroRevealed } from '../lib/intro';
 
 /*
   First-visit intro: "/bhavy" types out in the middle of the screen, then
@@ -18,15 +19,8 @@ const FLY_AT = 1700; // typed name + subtitle stay on screen for ~0.8 s
 const FLY_MS = 850;
 const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
 
-const shouldPlay = () => {
-  if (typeof window === 'undefined') return false;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  if (window.location.hash) return false;
-  return true;
-};
-
 const Intro = () => {
-  const [active, setActive] = useState(shouldPlay);
+  const [active, setActive] = useState(introWillPlay);
   const [typed, setTyped] = useState(0);
   const [flying, setFlying] = useState(false);
   const veilRef = useRef<HTMLDivElement>(null);
@@ -47,6 +41,7 @@ const Intro = () => {
       timers.forEach(clearTimeout);
       animations.forEach((a) => a.cancel());
       document.body.style.overflow = overflow;
+      markIntroRevealed();
       setActive(false);
     };
 
@@ -55,6 +50,7 @@ const Intro = () => {
     timers.push(
       setTimeout(() => {
         setFlying(true);
+        markIntroRevealed();
         const sig = sigRef.current;
         const target = document.querySelector<HTMLElement>('[data-intro-target]');
         const veil = veilRef.current;

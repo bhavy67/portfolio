@@ -5,6 +5,7 @@ import { SiHashnode, SiJavascript, SiReact } from 'react-icons/si';
 import type { IconType } from 'react-icons';
 import { blogPosts, blogProfileUrl, blogTopics } from '../data/blogs';
 import type { BlogPost, BlogTopic } from '../data/blogs';
+import { revealIn, reveal, STAGGER } from '../lib/motion';
 
 const FEATURED_COUNT = 4;
 const LIST_PREVIEW = 4;
@@ -41,7 +42,7 @@ const Meta = ({ post, latest = false }: { post: BlogPost; latest?: boolean }) =>
 );
 
 const cardBase =
-  'group relative overflow-hidden rounded-2xl bg-white dark:bg-dark-800 border border-black/[0.06] dark:border-white/[0.08] transition-[box-shadow,border-color] duration-500 can-hover:hover:border-black/[0.1] dark:can-hover:hover:border-white/[0.14] can-hover:hover:shadow-[0_20px_50px_-26px_rgb(0_0_0/0.25)] dark:can-hover:hover:shadow-[0_20px_50px_-26px_rgb(0_0_0/0.9)] motion-reduce:transform-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-500 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-white dark:has-[:focus-visible]:ring-offset-black';
+  'group relative overflow-hidden rounded-2xl bg-white dark:bg-dark-800 border border-black/[0.06] dark:border-white/[0.08] transition-[box-shadow,border-color,transform] duration-500 active:scale-[0.99] can-hover:hover:border-black/[0.1] dark:can-hover:hover:border-white/[0.14] can-hover:hover:shadow-[0_20px_50px_-26px_rgb(0_0_0/0.25)] dark:can-hover:hover:shadow-[0_20px_50px_-26px_rgb(0_0_0/0.9)] motion-reduce:transform-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-500 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-white dark:has-[:focus-visible]:ring-offset-black';
 
 // The link is stretched over the card, so the whole card is clickable
 // while its accessible name stays just the article title.
@@ -57,7 +58,7 @@ const LeadCard = ({ post }: { post: BlogPost }) => (
         height={675}
         loading="lazy"
         decoding="async"
-        className="w-full h-full object-cover transition-transform duration-700 can-hover:group-hover:scale-[1.03] motion-reduce:transform-none"
+        className="w-full h-full object-cover transition-transform duration-700 ease-soft can-hover:group-hover:scale-[1.03] motion-reduce:transform-none"
       />
     </div>
     <div className="p-5 sm:p-7">
@@ -85,7 +86,7 @@ const SideCard = ({ post }: { post: BlogPost }) => (
         height={675}
         loading="lazy"
         decoding="async"
-        className="w-full h-full object-cover object-left transition-transform duration-700 can-hover:group-hover:scale-[1.04] motion-reduce:transform-none"
+        className="w-full h-full object-cover object-left transition-transform duration-700 ease-soft can-hover:group-hover:scale-[1.03] motion-reduce:transform-none"
       />
     </div>
     <div className="min-w-0 p-4 sm:p-5 flex flex-col justify-center">
@@ -114,10 +115,8 @@ const TopicCard = ({ topic, index }: { topic: BlogTopic; index: number }) => {
     <motion.section
       aria-labelledby={`${listId}-title`}
       className="rounded-2xl p-5 sm:p-6 bg-white dark:bg-dark-800/70 border border-dark-200 dark:border-dark-700/80"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.45, delay: index * 0.06 }}
+      {...revealIn}
+      transition={reveal(index * STAGGER)}
     >
       <span className={`grid place-items-center w-9 h-9 rounded-xl ${tint}`} aria-hidden="true">
         <Icon size={17} />
@@ -168,18 +167,15 @@ const Blogs = () => {
       <div className="text-center mb-12 md:mb-14">
         <motion.h2
           className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          {...revealIn}
+          transition={reveal()}
         >
           Latest <span className="gradient-text">Writing</span>
         </motion.h2>
         <motion.p
           className="text-dark-600 dark:text-dark-400 text-base sm:text-lg max-w-2xl mx-auto px-4"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
+          {...revealIn}
+          transition={reveal(0.08)}
         >
           {posts.length} articles on how React, JavaScript engines, auth and AI tooling work under the hood.
         </motion.p>
@@ -188,10 +184,8 @@ const Blogs = () => {
       {/* Latest four: one lead story, three alongside */}
       <motion.div
         className="grid gap-4 sm:gap-5 lg:grid-cols-[1.35fr_1fr]"
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        {...revealIn}
+        transition={reveal()}
       >
         {lead && <LeadCard post={lead} />}
         <div className="grid gap-4 sm:gap-5 content-start lg:grid-rows-3 lg:content-stretch">

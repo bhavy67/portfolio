@@ -1,32 +1,28 @@
 import { motion } from 'framer-motion';
 import { FiAward, FiCalendar, FiMapPin } from 'react-icons/fi';
 import { education } from '../data/personal';
+import { revealIn, reveal, STAGGER } from '../lib/motion';
 
 const Education = () => {
   return (
     <section id="education" className="section-container">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+        {...revealIn}
+        transition={reveal()}
       >
         {/* Section Header */}
         <div className="text-center mb-8 sm:mb-12 lg:mb-16">
           <motion.h2
             className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            {...revealIn}
+            transition={reveal()}
           >
             <span className="gradient-text">Education</span>
           </motion.h2>
           <motion.p
             className="text-dark-600 dark:text-dark-400 text-base sm:text-lg max-w-2xl mx-auto px-4"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+            {...revealIn}
+            transition={reveal(0.08)}
           >
             My academic background and qualifications
           </motion.p>
@@ -44,10 +40,8 @@ const Education = () => {
             <motion.div
               key={edu.id}
               className="card p-6 sm:p-8"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
+              {...revealIn}
+              transition={reveal(index * STAGGER)}
             >
               {/* Icon */}
               <motion.div

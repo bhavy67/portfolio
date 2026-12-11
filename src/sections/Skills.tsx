@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { FiCode } from 'react-icons/fi';
 import { skills } from '../data/personal';
+import { revealIn, reveal, STAGGER, DURATION, EASE } from '../lib/motion';
 
 const categories = [
   { title: 'Frontend', data: skills.frontend },
@@ -14,27 +15,22 @@ const Skills = () => {
   return (
     <section id="skills" className="section-container bg-dark-50 dark:bg-dark-900">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+        {...revealIn}
+        transition={reveal()}
       >
         {/* Section Header */}
         <div className="text-center mb-12 md:mb-16">
           <motion.h2
             className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            {...revealIn}
+            transition={reveal()}
           >
             Skills & <span className="gradient-text">Technologies</span>
           </motion.h2>
           <motion.p
             className="text-dark-600 dark:text-dark-400 text-base sm:text-lg max-w-2xl mx-auto px-4"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+            {...revealIn}
+            transition={reveal(0.08)}
           >
             Technologies and Tools I work with to build amazing products
           </motion.p>
@@ -45,10 +41,8 @@ const Skills = () => {
           {categories.map((category, catIndex) => (
             <motion.div
               key={category.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: catIndex * 0.08 }}
+              {...revealIn}
+              transition={reveal(catIndex * STAGGER)}
             >
               <div className="flex items-center gap-4 mb-5">
                 <span className="text-xs font-semibold uppercase tracking-widest text-dark-500 dark:text-dark-400">
@@ -65,10 +59,10 @@ const Skills = () => {
                     <motion.div
                       key={skill.name}
                       className="group flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-dark-800 can-hover:hover:border-black/[0.12] dark:can-hover:hover:border-white/[0.16] transition-colors duration-300 cursor-default"
-                      initial={{ opacity: 0, scale: 0.85 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
+                      initial={{ opacity: 0, y: 8 }}
+                      whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.25, delay: index * 0.035 }}
+                      transition={{ duration: DURATION.reveal, ease: EASE, delay: index * 0.025 }}
                     >
                       <Icon
                         size={14}

@@ -1,12 +1,38 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import type { MotionValue } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { DURATION, EASE, REVEAL_Y } from '../lib/motion';
 import { FiMail, FiPhone, FiMapPin, FiGithub, FiLinkedin, FiArrowUpRight, FiCopy, FiCheck } from 'react-icons/fi';
 import { SiHashnode } from 'react-icons/si';
 import { personalInfo } from '../data/personal';
 import { featuredQuote } from '../data/quotes';
 // Rotating quotes are still available via getRandomQuote() in ../data/quotes
 
-const ease = [0.16, 1, 0.3, 1] as const;
+/*
+  Scroll-lit quote: every word starts dim and brightens as the quote moves up
+  the screen, one after another. Tied to scroll position rather than time, so
+  it reads at the visitor's own pace and behaves the same on touch and mouse.
+*/
+const DIM = 0.14;
+
+const LitWord = ({
+  progress,
+  range,
+  className,
+  children,
+}: {
+  progress: MotionValue<number>;
+  range: [number, number];
+  className: string;
+  children: string;
+}) => {
+  const opacity = useTransform(progress, range, [DIM, 1]);
+  return (
+    <motion.span style={{ opacity }} className={className}>
+      {children}
+    </motion.span>
+  );
+};
 
 const Contact = () => {
   const reduce = useReducedMotion();
@@ -30,42 +56,56 @@ const Contact = () => {
   ];
 
   const reveal = (delay = 0) => ({
-    initial: reduce ? false : { opacity: 0, y: 24 },
+    initial: reduce ? false : { opacity: 0, y: REVEAL_Y },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.4 },
-    transition: { duration: 0.7, delay, ease },
+    transition: { duration: DURATION.reveal, delay, ease: EASE },
   });
+
+  const quoteRef = useRef<HTMLQuoteElement>(null);
+  // 0 when the quote's top is near the bottom of the screen, 1 by the time it's a third of the way down
+  const { scrollYProgress } = useScroll({ target: quoteRef, offset: ['start 0.9', 'start 0.3'] });
+  const words = featuredQuote.lines.flatMap((line, li) =>
+    line.split(' ').map((w) => ({ w, li })),
+  );
 
   return (
     <section id="contact" className="section-container">
       {/* Quote as the section headline: first line muted, second line lands */}
       <figure className="max-w-6xl mx-auto">
         {/* Observe the blockquote, not the lines: the lines start clipped by overflow-hidden, so they'd never intersect */}
-        <motion.blockquote
+        <blockquote
+          ref={quoteRef}
           className="font-display font-bold tracking-tight leading-[1.05] text-[2.75rem] sm:text-6xl lg:text-7xl xl:text-8xl"
-          initial={reduce ? false : 'hidden'}
-          whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
         >
-          {featuredQuote.lines.map((line, i) => (
-            <span key={line} className="block overflow-hidden pb-2">
-              <motion.span
-                className={`block ${i === 0 ? 'text-dark-400 dark:text-dark-500' : 'text-dark-900 dark:text-white'}`}
-                variants={{ hidden: { y: '110%' }, show: { y: 0 } }}
-                transition={{ duration: 0.9, delay: i * 0.25, ease }}
-              >
-                {i === featuredQuote.lines.length - 1 ? (
-                  <>
-                    {line.replace(/pilot\.$/, '')}
-                    <span className="text-primary-600 dark:text-primary-400">pilot.</span>
-                  </>
-                ) : (
-                  line
-                )}
-              </motion.span>
+          {featuredQuote.lines.map((line, li) => (
+            <span key={line} className="block pb-2">
+              {words.map(({ w, li: wl }, i) => {
+                if (wl !== li) return null;
+                const isLast = i === words.length - 1;
+                // Settled colours: first line muted, second line ink, "pilot." in the accent
+                const tone = isLast
+                  ? 'text-primary-600 dark:text-primary-400'
+                  : li === 0
+                    ? 'text-dark-400 dark:text-dark-500'
+                    : 'text-dark-900 dark:text-white';
+                const step = 1 / words.length;
+                return (
+                  <span key={i}>
+                    {reduce ? (
+                      <span className={tone}>{w}</span>
+                    ) : (
+                      <LitWord progress={scrollYProgress} range={[i * step, (i + 1) * step]} className={tone}>
+                        {w}
+                      </LitWord>
+                    )}
+                    {i < words.length - 1 && words[i + 1].li === li ? ' ' : ''}
+                  </span>
+                );
+              })}
             </span>
           ))}
-        </motion.blockquote>
+        </blockquote>
         <motion.figcaption {...reveal(0.6)} className="mt-4 sm:mt-6 text-sm sm:text-base text-dark-500 dark:text-dark-400">
           {featuredQuote.author}
         </motion.figcaption>

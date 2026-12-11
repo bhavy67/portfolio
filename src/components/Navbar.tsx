@@ -5,6 +5,7 @@ import { FiArrowDown } from 'react-icons/fi';
 import { personalInfo } from '../data/personal';
 import { useScrollPosition } from '../hooks/useCustomHooks';
 import ThemeSwitcher from './ThemeSwitcher';
+import { DURATION, EASE, STAGGER } from '../lib/motion';
 
 const SCRAMBLE_CHARS = 'abcdefghijklmnopqrstuvwxyz';
 const full = 'bhavy';
@@ -151,10 +152,52 @@ const Logo = ({ onNavigate }: { onNavigate: () => void }) => {
   );
 };
 
+// Which nav item owns each section. Skills sits under "About" with Education;
+// the hero and GitHub activity have no nav item.
+const SECTION_TO_NAV: Record<string, string> = {
+  experience: '#experience',
+  education: '#education',
+  skills: '#education',
+  projects: '#projects',
+  blogs: '#blogs',
+  contact: '#contact',
+};
+
+// The section whose top has passed 40% of the viewport, or Contact at the very bottom.
+// Measured at most once per frame while scrolling.
+const useActiveSection = () => {
+  const [active, setActive] = useState<string | null>(null);
+  useEffect(() => {
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let current: string | null = null;
+      for (const section of document.querySelectorAll<HTMLElement>('main section[id]')) {
+        if (section.getBoundingClientRect().top <= window.innerHeight * 0.4) current = section.id;
+      }
+      setActive(atBottom ? '#contact' : current ? (SECTION_TO_NAV[current] ?? null) : null);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+  return active;
+};
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const scrollY = useScrollPosition();
   const isScrolled = scrollY > 50;
+  const active = useActiveSection();
 
   const navLinks = [
     { name: 'Work', href: '#experience' },
@@ -190,7 +233,7 @@ const Navbar = () => {
         }`}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: DURATION.reveal, ease: EASE }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
@@ -198,20 +241,33 @@ const Navbar = () => {
             <Logo onNavigate={() => scrollToSection('#home')} />
 
             {/* Desktop Navigation */}
-            <div className="hidden nav:flex items-center gap-7">
+            <div className="hidden nav:flex items-center gap-1">
               {navLinks.map((link, index) => (
                 <motion.a
                   key={link.name}
                   href={link.href}
-                  className="text-sm text-dark-600 dark:text-dark-300 hover:text-dark-900 dark:hover:text-white transition-colors duration-300"
-                  initial={{ opacity: 0, y: -20 }}
+                  aria-current={active === link.href ? 'location' : undefined}
+                  className={`relative isolate px-3.5 py-1.5 rounded-full text-sm transition-colors duration-300 active:scale-[0.97] ${
+                    active === link.href
+                      ? 'text-dark-900 dark:text-white'
+                      : 'text-dark-600 dark:text-dark-300 hover:text-dark-900 dark:hover:text-white'
+                  }`}
+                  initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
+                  transition={{ duration: DURATION.reveal, ease: EASE, delay: index * STAGGER }}
                   onClick={(e) => {
                     e.preventDefault();
                     scrollToSection(link.href);
                   }}
                 >
+                  {active === link.href && (
+                    <motion.span
+                      layoutId="nav-active"
+                      aria-hidden="true"
+                      className="absolute inset-0 -z-10 rounded-full bg-dark-900/[0.06] dark:bg-white/[0.1]"
+                      transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+                    />
+                  )}
                   {link.name}
                 </motion.a>
               ))}
@@ -221,9 +277,9 @@ const Navbar = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium bg-dark-900/[0.05] text-dark-900 dark:bg-white/[0.1] dark:text-white hover:bg-dark-900/[0.09] dark:hover:bg-white/[0.16] transition-colors duration-300"
-                initial={{ opacity: 0, y: -20 }}
+                initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: navLinks.length * 0.1 }}
+                transition={{ duration: DURATION.reveal, ease: EASE, delay: navLinks.length * STAGGER }}
               >
                 Résumé <FiArrowDown aria-hidden="true" />
               </motion.a>
@@ -278,7 +334,12 @@ const Navbar = () => {
               <motion.a
                 key={link.name}
                 href={link.href}
-                className="text-base font-medium text-dark-700 dark:text-dark-300 hover:text-primary-600 dark:hover:text-primary-400 py-3 px-4 rounded-lg hover:bg-dark-100 dark:hover:bg-dark-800 transition-colors"
+                aria-current={active === link.href ? 'location' : undefined}
+                className={`text-base font-medium py-3 px-4 rounded-2xl transition-colors active:scale-[0.98] ${
+                  active === link.href
+                    ? 'text-dark-900 dark:text-white bg-dark-900/[0.06] dark:bg-white/[0.1]'
+                    : 'text-dark-700 dark:text-dark-300 hover:bg-dark-900/[0.04] dark:hover:bg-white/[0.06]'
+                }`}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{
                   opacity: isOpen ? 1 : 0,

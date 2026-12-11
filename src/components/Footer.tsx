@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { FiGithub, FiLinkedin, FiMail, FiHeart } from 'react-icons/fi';
 import { SiHashnode } from 'react-icons/si';
 import { personalInfo } from '../data/personal';
+import { revealIn, reveal } from '../lib/motion';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -35,10 +36,8 @@ const Footer = () => {
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           {/* About */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            {...revealIn}
+            transition={reveal()}
           >
             <h3 className="text-2xl font-bold gradient-text mb-4">
               {personalInfo.name}
@@ -53,10 +52,8 @@ const Footer = () => {
 
           {/* Quick Links */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            {...revealIn}
+            transition={reveal(0.08)}
           >
             <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
@@ -79,10 +76,8 @@ const Footer = () => {
 
           {/* Connect */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            {...revealIn}
+            transition={reveal(0.16)}
           >
             <h4 className="text-lg font-semibold mb-4">Connect With Me</h4>
             <div className="flex gap-3 mb-4">

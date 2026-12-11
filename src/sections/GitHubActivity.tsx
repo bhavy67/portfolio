@@ -6,6 +6,7 @@ import { FiExternalLink, FiGitCommit, FiCode, FiFolder } from 'react-icons/fi';
 import type { IconType } from 'react-icons';
 import { useTheme } from '../context/ThemeContext';
 import { personalInfo } from '../data/personal';
+import { revealIn, reveal } from '../lib/motion';
 
 type Repo = { name: string; html_url: string; pushed_at: string; language: string | null; fork: boolean };
 type Stats = { latest: Repo | null; languages: string[]; repoCount: number };
@@ -111,18 +112,15 @@ const GitHubActivity = () => {
       <div className="text-center mb-12 md:mb-14">
         <motion.h2
           className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          {...revealIn}
+          transition={reveal()}
         >
           GitHub <span className="gradient-text">Activity</span>
         </motion.h2>
         <motion.p
           className="text-dark-600 dark:text-dark-400 text-base sm:text-lg max-w-2xl mx-auto px-4"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
+          {...revealIn}
+          transition={reveal(0.08)}
         >
           What I've been building lately: a year of commits and side projects.
         </motion.p>
@@ -130,10 +128,8 @@ const GitHubActivity = () => {
 
       <motion.div
         className="grid gap-4 sm:gap-5 lg:grid-cols-[1fr_300px]"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.5 }}
+        {...revealIn}
+        transition={reveal()}
       >
         <div className="rounded-2xl p-4 sm:p-6 bg-white dark:bg-dark-800/70 border border-dark-200 dark:border-dark-700/80 min-w-0 flex flex-col justify-center">
           <div className="flex items-center justify-between gap-3 mb-4 text-sm">
