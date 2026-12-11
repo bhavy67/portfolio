@@ -64,18 +64,17 @@ const Skills = () => {
                   return (
                     <motion.div
                       key={skill.name}
-                      className="group flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-dark-200 dark:border-dark-700 bg-white dark:bg-dark-800 hover:border-primary-500 dark:hover:border-primary-500 hover:bg-primary-50 dark:hover:bg-primary-950/40 transition-all duration-200 cursor-default"
+                      className="group flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-dark-800 can-hover:hover:border-black/[0.12] dark:can-hover:hover:border-white/[0.16] transition-colors duration-300 cursor-default"
                       initial={{ opacity: 0, scale: 0.85 }}
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.25, delay: index * 0.035 }}
-                      whileHover={{ y: -2 }}
                     >
                       <Icon
                         size={14}
                         className="text-dark-400 dark:text-dark-500 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors shrink-0"
                       />
-                      <span className="text-xs sm:text-sm font-medium text-dark-700 dark:text-dark-300 group-hover:text-primary-700 dark:group-hover:text-primary-300 transition-colors whitespace-nowrap">
+                      <span className="text-xs sm:text-sm font-medium text-dark-700 dark:text-dark-300 group-hover:text-dark-900 dark:group-hover:text-white transition-colors whitespace-nowrap">
                         {skill.name}
                       </span>
                     </motion.div>

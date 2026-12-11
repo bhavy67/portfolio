@@ -29,7 +29,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-gray-100 dark:bg-dark-900 text-gray-900 dark:text-white py-12">
+    <footer className="bg-dark-50 dark:bg-dark-900 border-t border-black/[0.06] dark:border-white/[0.08] text-gray-900 dark:text-white py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Footer Content */}
         <div className="grid md:grid-cols-3 gap-8 mb-8">
@@ -92,9 +92,8 @@ const Footer = () => {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-lg bg-gray-200 dark:bg-dark-800 hover:bg-gray-300 dark:hover:bg-dark-700 dark:text-dark-400 text-gray-700 hover:text-gray-900 dark:hover:text-white transition-all"
-                  whileHover={{ y: -2, scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
+                  className="p-3 rounded-full bg-gray-200 dark:bg-dark-800 hover:bg-gray-300 dark:hover:bg-dark-700 dark:text-dark-400 text-gray-700 hover:text-gray-900 dark:hover:text-white transition-all"
+                  whileTap={{ scale: 0.96 }}
                   aria-label={social.label}
                 >
                   <social.icon size={20} />
@@ -124,14 +123,8 @@ const Footer = () => {
           
           <motion.p
             className="dark:text-dark-400 text-gray-600 text-sm flex items-center gap-2"
-            whileHover={{ scale: 1.05 }}
           >
-            Crafted with <motion.span
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ duration: 1, repeat: Infinity }}
-            >
-              <FiHeart className="text-red-500" />
-            </motion.span> and lots of ☕
+            Crafted with <FiHeart className="text-red-500" aria-label="love" /> and lots of ☕
           </motion.p>
         </motion.div>
       </div>

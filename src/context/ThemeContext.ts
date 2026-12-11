@@ -1,10 +1,15 @@
 import { createContext, useContext } from 'react';
-import type { Theme } from './themes';
+
+export type ColorMode = 'light' | 'dark' | 'system';
 
 interface ThemeContextType {
-  currentTheme: Theme;
-  setTheme: (themeId: string) => void;
-  themes: Theme[];
+  /** What the visitor picked (persisted). */
+  mode: ColorMode;
+  setMode: (mode: ColorMode) => void;
+  /** What is actually on screen once "system" is resolved. */
+  isDark: boolean;
+  /** The single accent, as hex, for places that need a raw colour (e.g. the GitHub calendar). */
+  accent: string;
 }
 
 export const ThemeContext = createContext<ThemeContextType | undefined>(undefined);

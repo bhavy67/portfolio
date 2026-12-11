@@ -87,22 +87,22 @@ const StatCard = ({ icon: Icon, label, children }: { icon: IconType; label: stri
 const Skeleton = () => <span className="block h-6 w-28 rounded-md bg-dark-100 dark:bg-dark-700 animate-pulse" />;
 
 const GitHubActivity = () => {
-  const { currentTheme } = useTheme();
+  const { accent, isDark } = useTheme();
   const { stats, failed } = useGitHubStats(personalInfo.social.githubUsername);
 
   const calendarTheme = useMemo(() => {
-    const hex = currentTheme.primary;
+    const hex = accent;
     const r = parseInt(hex.slice(1, 3), 16);
     const g = parseInt(hex.slice(3, 5), 16);
     const b = parseInt(hex.slice(5, 7), 16);
-    const bg = currentTheme.isDark ? 22 : 255;
+    const bg = isDark ? 29 : 255;
     const blend = (amount: number): string => {
       const c = (v: number) => Math.round(bg + (v - bg) * amount).toString(16).padStart(2, '0');
       return `#${c(r)}${c(g)}${c(b)}`;
     };
     const scale: [string, string, string, string, string] = [blend(0.08), blend(0.25), blend(0.45), blend(0.7), hex];
     return { light: scale, dark: scale };
-  }, [currentTheme]);
+  }, [accent, isDark]);
 
   const value = (node: ReactNode) => (stats ? node : failed ? <span className="text-dark-400">—</span> : <Skeleton />);
 
@@ -155,7 +155,7 @@ const GitHubActivity = () => {
             <div dir="ltr" className="w-max min-w-full">
               <GitHubCalendar
                 username={personalInfo.social.githubUsername}
-                colorScheme={currentTheme.isDark ? 'dark' : 'light'}
+                colorScheme={isDark ? 'dark' : 'light'}
                 theme={calendarTheme}
                 blockSize={12}
                 blockMargin={4}

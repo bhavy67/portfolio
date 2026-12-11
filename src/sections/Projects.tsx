@@ -48,7 +48,7 @@ const ProjectCard = ({ project, index, onOpen, buttonRef }: CardProps) => {
       */}
       <article
         onMouseMove={onPointerMove}
-        className="group relative flex flex-col w-full rounded-3xl p-2 bg-white dark:bg-dark-800/70 border border-dark-200 dark:border-dark-700/80 transition-[transform,box-shadow,border-color] duration-300 ease-out can-hover:hover:-translate-y-1 can-hover:hover:border-primary-400/60 dark:can-hover:hover:border-primary-500/40 can-hover:hover:shadow-[0_20px_50px_-20px_rgb(var(--tw-primary-500)/0.35)] active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-500 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-white dark:has-[:focus-visible]:ring-offset-dark-900"
+        className="group relative flex flex-col w-full rounded-3xl p-2 bg-white dark:bg-dark-800 border border-black/[0.06] dark:border-white/[0.08] transition-[box-shadow,border-color] duration-500 ease-out can-hover:hover:border-black/[0.1] dark:can-hover:hover:border-white/[0.14] can-hover:hover:shadow-[0_24px_60px_-28px_rgb(0_0_0/0.28)] dark:can-hover:hover:shadow-[0_24px_60px_-28px_rgb(0_0_0/0.9)] active:scale-[0.995] motion-reduce:transform-none motion-reduce:transition-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-500 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-white dark:has-[:focus-visible]:ring-offset-black"
       >
         <span
           aria-hidden="true"

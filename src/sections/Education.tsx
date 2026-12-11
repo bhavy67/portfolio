@@ -48,15 +48,12 @@ const Education = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.2 }}
-              whileHover={{ scale: 1.03, y: -5 }}
             >
               {/* Icon */}
               <motion.div
-                className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-primary-500 to-purple-500 flex items-center justify-center mb-4 sm:mb-6"
-                whileHover={{ rotate: 360 }}
-                transition={{ duration: 0.6 }}
+                className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-primary-50 dark:bg-primary-500/15 flex items-center justify-center mb-4 sm:mb-6"
               >
-                <FiAward size={28} className="text-white sm:w-8 sm:h-8" />
+                <FiAward size={28} className="text-primary-600 dark:text-primary-400 sm:w-8 sm:h-8" />
               </motion.div>
 
               {/* Degree */}

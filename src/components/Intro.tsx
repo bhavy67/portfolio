@@ -7,21 +7,19 @@ import { createPortal } from 'react-dom';
 
   - The site is rendered behind this overlay from the start, so nothing
     waits on the animation.
-  - Plays once per tab session; any click, key, scroll or touch skips it.
+  - Plays on every load; any click, key, scroll or touch skips it.
   - Never shown with prefers-reduced-motion, or when the URL has a hash
     (a deep link should land on its content straight away).
 */
 
-const SESSION_KEY = 'hasLoaded';
 const NAME = 'bhavy';
-const CHAR_AT = [180, 270, 340, 400, 480]; // ms; "b" a touch slower, like a person typing
-const FLY_AT = 950;
-const FLY_MS = 600;
+const CHAR_AT = [300, 460, 590, 710, 860]; // ms; "b" a touch slower, like a person typing
+const FLY_AT = 1700; // typed name + subtitle stay on screen for ~0.8 s
+const FLY_MS = 850;
 const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
 
 const shouldPlay = () => {
   if (typeof window === 'undefined') return false;
-  if (sessionStorage.getItem(SESSION_KEY)) return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   if (window.location.hash) return false;
   return true;
@@ -36,8 +34,6 @@ const Intro = () => {
 
   useEffect(() => {
     if (!active) return;
-    sessionStorage.setItem(SESSION_KEY, 'true');
-
     const { overflow } = document.body.style;
     document.body.style.overflow = 'hidden';
 
@@ -64,18 +60,22 @@ const Intro = () => {
         const veil = veilRef.current;
         const main = document.querySelector('main');
 
-        // FLIP: measure where the navbar logo is right now and move/scale the
-        // big signature onto it, so the hand-off is pixel-aligned.
-        if (sig && target) {
-          const from = sig.getBoundingClientRect();
+        // FLIP onto the navbar logo. Both are anchored on the "/" glyph,
+        // whose box never changes (the navbar's own cursor and status dot
+        // come and go, so the whole logo is not a stable target).
+        const slash = sig?.firstElementChild as HTMLElement | null;
+        if (sig && slash && target) {
+          const origin = sig.getBoundingClientRect();
+          const from = slash.getBoundingClientRect();
           const to = target.getBoundingClientRect();
-          const scale = to.height / from.height;
+          const s = to.height / from.height;
+          // With transform-origin at the signature's top-left, a point P moves
+          // to origin + s * (P - origin) + t. Solve t so the slash lands on target.
+          const tx = to.left - origin.left - s * (from.left - origin.left);
+          const ty = to.top - origin.top - s * (from.top - origin.top);
           animations.push(
             sig.animate(
-              [
-                { transform: 'translate(0, 0) scale(1)' },
-                { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${scale})` },
-              ],
+              [{ transform: 'translate(0, 0) scale(1)' }, { transform: `translate(${tx}px, ${ty}px) scale(${s})` }],
               { duration: FLY_MS, easing: EASE, fill: 'forwards' },
             ),
           );
@@ -127,7 +127,7 @@ const Intro = () => {
 
   return createPortal(
     <div className="fixed inset-0 z-[70] pointer-events-none" aria-hidden="true">
-      <div ref={veilRef} className="absolute inset-0 bg-gray-50 dark:bg-dark-950" />
+      <div ref={veilRef} className="absolute inset-0 bg-white dark:bg-black" />
 
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         {/* Same markup and type as the navbar logo, just larger, so it lands as an exact match */}
@@ -135,7 +135,7 @@ const Intro = () => {
           ref={sigRef}
           className="flex items-baseline origin-top-left text-5xl sm:text-7xl leading-none select-none"
         >
-          <span className="font-mono font-bold gradient-text leading-none pr-[1px] motion-safe:animate-[introSlash_300ms_ease-out_both]">
+          <span className="font-mono font-bold gradient-text leading-none pr-[1px] motion-safe:animate-[introSlash_400ms_ease-out_both]">
             /
           </span>
           <span className="font-mono font-semibold text-dark-900 dark:text-white tracking-tight leading-none">
@@ -150,7 +150,7 @@ const Intro = () => {
         </span>
 
         <p
-          className={`mt-6 text-sm sm:text-base tracking-wide text-dark-500 dark:text-dark-400 transition-opacity duration-300 ${
+          className={`mt-6 text-sm sm:text-base tracking-wide text-dark-500 dark:text-dark-400 transition-opacity duration-500 ${
             typed >= NAME.length && !flying ? 'opacity-100' : 'opacity-0'
           }`}
         >

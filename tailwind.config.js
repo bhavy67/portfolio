@@ -2,9 +2,13 @@ const themeScale = (name) =>
   Object.fromEntries(
     [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((k) => [
       k,
-      `rgb(var(--tw-${name}-${Math.min(k, 900)}) / <alpha-value>)`,
+      `rgb(var(--tw-${name}-${k}) / <alpha-value>)`,
     ])
   );
+
+const neutral = Object.fromEntries(
+  [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((k) => [k, `rgb(var(--dark-${k}) / <alpha-value>)`])
+);
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -24,22 +28,27 @@ export default {
     },
     extend: {
       colors: {
-        // Theme-driven: ThemeContext sets --tw-{primary,accent}-{50..900} as "r g b".
-        // purple/pink alias them so leftover hardcoded purple/pink follows the theme too.
+        // One accent (index.css defines --tw-primary-*). accent/purple/pink are
+        // aliases so any leftover usage collapses onto the same colour.
         primary: themeScale('primary'),
-        accent: themeScale('accent'),
+        accent: themeScale('primary'),
         purple: themeScale('primary'),
-        pink: themeScale('accent'),
+        pink: themeScale('primary'),
         'on-primary': 'rgb(var(--on-primary) / <alpha-value>)',
-        // Driven by CSS vars so mono themes can swap slate for true grays (index.css)
-        dark: Object.fromEntries(
-          [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((k) => [k, `rgb(var(--dark-${k}) / <alpha-value>)`])
-        ),
+        // Neutral greys from index.css. `gray` aliases them so nothing stays blue-tinted.
+        dark: neutral,
+        gray: neutral,
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+        display: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
+      },
+      // Softer weights: "bold" headings read confident rather than heavy
+      fontWeight: {
+        bold: '640',
+        extrabold: '700',
+        black: '740',
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-in-out',
@@ -90,8 +99,6 @@ export default {
     },
   },
   plugins: [
-    // `mono:` variant — styles that apply only in the Ink / Chalk themes
-    ({ addVariant }) => addVariant('mono', 'html.mono &'),
     // `can-hover:` — only on devices with a real hover pointer, so touch
     // screens don't get "stuck" hover states after a tap.
     ({ addVariant }) => addVariant('can-hover', '@media (hover: hover) and (pointer: fine)'),
