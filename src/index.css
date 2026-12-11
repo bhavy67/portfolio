@@ -123,19 +123,24 @@
     @apply px-5 py-2.5 sm:px-6 sm:py-3 rounded-full font-medium text-sm sm:text-[15px];
     @apply bg-primary-600 text-on-primary;
     @apply can-hover:hover:bg-primary-500 active:bg-primary-700;
-    @apply transition-colors duration-300;
+    @apply transition-[color,background-color,transform] duration-300 active:scale-[0.97] motion-reduce:active:scale-100;
   }
 
   .btn-secondary {
     @apply px-5 py-2.5 sm:px-6 sm:py-3 rounded-full font-medium text-sm sm:text-[15px];
     @apply bg-dark-900/[0.05] text-dark-900 dark:bg-white/[0.1] dark:text-white;
     @apply can-hover:hover:bg-dark-900/[0.09] dark:can-hover:hover:bg-white/[0.16];
-    @apply transition-colors duration-300;
+    @apply transition-[color,background-color,transform] duration-300 active:scale-[0.97] motion-reduce:active:scale-100;
   }
 
   /* More air between sections: the page should breathe */
   .section-container {
     @apply max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-20 md:py-32;
+  }
+
+  /* Shared timing for CSS-driven motion (mirrors src/lib/motion.ts) */
+  .ease-soft {
+    transition-timing-function: var(--ease-out-soft);
   }
 
   /* Surfaces: hairline border, no drop shadow, no lift */

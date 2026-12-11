@@ -1,9 +1,12 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import type { Variants } from 'framer-motion';
 import { FiArrowRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 import { SiHashnode } from 'react-icons/si';
 import { personalInfo } from '../data/personal';
 import profilePhoto from '../assets/profile-photo.webp';
+import { DURATION, EASE } from '../lib/motion';
+import { isIntroRevealed, onIntroRevealed } from '../lib/intro';
 
 const socialLinks = [
   { icon: FiLinkedin, url: personalInfo.social.linkedin, label: 'LinkedIn' },
@@ -11,6 +14,15 @@ const socialLinks = [
   { icon: SiHashnode, url: personalInfo.social.hashnode, label: 'Hashnode' },
   { icon: FiMail, url: `mailto:${personalInfo.email}`, label: 'Email' },
 ];
+
+const Word = ({ children, variants, className = '' }: { children: string; variants: Variants; className?: string }) => (
+  // pb/-mb keeps descenders (y, g) inside the mask without changing line height
+  <span className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em]">
+    <motion.span variants={variants} className={`inline-block ${className}`}>
+      {children}
+    </motion.span>
+  </span>
+);
 
 const scrollTo = (id: string) => document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
 
@@ -26,17 +38,26 @@ const Hero = () => {
   const photoScale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
   const exit = reduceMotion ? undefined : { opacity: contentOpacity, y: contentY };
 
+  // Hold the entrance until the intro overlay starts lifting, so it's seen.
+  const [ready, setReady] = useState(isIntroRevealed);
+  useEffect(() => (ready ? undefined : onIntroRevealed(() => setReady(true))), [ready]);
+
   const container = {
     hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.15 } },
+    visible: { opacity: 1, transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
   };
   const item = {
     hidden: reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
-    },
+    visible: { opacity: 1, y: 0, transition: { duration: DURATION.reveal, ease: EASE } },
+  };
+  // Headline: each word rises from behind its own baseline, keynote-style.
+  const headline = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.08 } },
+  };
+  const word: Variants = {
+    hidden: reduceMotion ? { opacity: 0 } : { y: '105%' },
+    visible: { opacity: 1, y: 0, transition: { duration: DURATION.hero, ease: EASE } },
   };
 
   return (
@@ -46,7 +67,7 @@ const Hero = () => {
           className="grid lg:grid-cols-[1.3fr_0.7fr] gap-10 lg:gap-16 items-center"
           variants={container}
           initial="hidden"
-          animate="visible"
+          animate={ready ? 'visible' : 'hidden'}
         >
           <div className="text-center lg:text-left">
             <motion.p
@@ -61,10 +82,11 @@ const Hero = () => {
             </motion.p>
 
             <motion.h1
-              variants={item}
+              variants={headline}
               className="mt-5 sm:mt-6 text-[2.75rem] sm:text-7xl lg:text-[5.5rem] font-semibold leading-[1.02] text-dark-900 dark:text-white"
             >
-              Hi, I'm <span className="gradient-text whitespace-nowrap">{personalInfo.name}</span>
+              <Word variants={word}>Hi,</Word> <Word variants={word}>I'm</Word>{' '}
+              <Word variants={word} className="gradient-text whitespace-nowrap">{personalInfo.name}</Word>
             </motion.h1>
 
             <motion.p
@@ -109,7 +131,7 @@ const Hero = () => {
                     target={url.startsWith('mailto:') ? undefined : '_blank'}
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="grid place-items-center w-10 h-10 rounded-full text-dark-500 dark:text-dark-400 hover:text-dark-900 dark:hover:text-white hover:bg-dark-900/[0.05] dark:hover:bg-white/[0.08] transition-colors duration-300"
+                    className="grid place-items-center w-10 h-10 rounded-full text-dark-500 dark:text-dark-400 hover:text-dark-900 dark:hover:text-white hover:bg-dark-900/[0.05] dark:hover:bg-white/[0.08] transition-[color,background-color,transform] duration-300 active:scale-[0.92]"
                   >
                     <Icon size={18} aria-hidden="true" />
                   </a>
