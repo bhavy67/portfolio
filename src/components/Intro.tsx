@@ -127,7 +127,7 @@ const Intro = () => {
 
   return createPortal(
     <div className="fixed inset-0 z-[70] pointer-events-none" aria-hidden="true">
-      <div ref={veilRef} className="absolute inset-0 bg-gray-50 dark:bg-dark-950" />
+      <div ref={veilRef} className="absolute inset-0 bg-white dark:bg-black" />
 
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         {/* Same markup and type as the navbar logo, just larger, so it lands as an exact match */}

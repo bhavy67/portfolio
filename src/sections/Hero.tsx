@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { FiArrowRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 import { SiHashnode } from 'react-icons/si';
 import { personalInfo } from '../data/personal';
@@ -15,6 +16,15 @@ const scrollTo = (id: string) => document.querySelector(id)?.scrollIntoView({ be
 
 const Hero = () => {
   const reduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Scroll-linked exit: as the hero leaves, the content drifts up, dims and the
+  // portrait recedes slightly, like a scene handing off to the next one.
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -80]);
+  const photoScale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
+  const exit = reduceMotion ? undefined : { opacity: contentOpacity, y: contentY };
 
   const container = {
     hidden: { opacity: 0 },
@@ -30,14 +40,8 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="relative min-h-[100svh] flex items-center overflow-hidden pt-24 pb-16">
-      {/* Quiet background: one soft wash of the theme colour */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-br from-white via-gray-50 to-gray-100 dark:from-dark-950 dark:via-dark-900 dark:to-dark-950" />
-        <div className="hidden sm:block mono:hidden absolute -top-32 -left-24 w-[36rem] h-[36rem] rounded-full bg-primary-400/10 dark:bg-primary-600/10 blur-3xl" />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <section ref={sectionRef} id="home" className="relative min-h-[100svh] flex items-center overflow-hidden pt-24 pb-16">
+      <motion.div style={exit} className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
         <motion.div
           className="grid lg:grid-cols-[1.3fr_0.7fr] gap-10 lg:gap-16 items-center"
           variants={container}
@@ -47,10 +51,10 @@ const Hero = () => {
           <div className="text-center lg:text-left">
             <motion.p
               variants={item}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-green-200 bg-green-50 text-green-800 dark:border-green-500/25 dark:bg-green-500/10 dark:text-green-300"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-dark-900/[0.05] text-dark-700 dark:bg-white/[0.08] dark:text-dark-200"
             >
               <span className="relative flex w-2 h-2" aria-hidden="true">
-                <span className="absolute inline-flex w-full h-full rounded-full bg-green-400 opacity-60 motion-safe:animate-ping" />
+                <span className="absolute inline-flex w-full h-full rounded-full bg-green-500 opacity-50 motion-safe:animate-[ping_2.4s_cubic-bezier(0,0,0.2,1)_infinite]" />
                 <span className="relative inline-flex w-2 h-2 rounded-full bg-green-500" />
               </span>
               {personalInfo.availability.label}
@@ -58,23 +62,23 @@ const Hero = () => {
 
             <motion.h1
               variants={item}
-              className="mt-5 sm:mt-6 text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-dark-900 dark:text-white"
+              className="mt-5 sm:mt-6 text-[2.75rem] sm:text-7xl lg:text-[5.5rem] font-semibold leading-[1.02] text-dark-900 dark:text-white"
             >
               Hi, I'm <span className="gradient-text whitespace-nowrap">{personalInfo.name}</span>
             </motion.h1>
 
             <motion.p
               variants={item}
-              className="mt-5 text-lg sm:text-2xl leading-snug text-dark-600 dark:text-dark-300 max-w-2xl mx-auto lg:mx-0"
+              className="mt-6 text-lg sm:text-2xl leading-snug text-dark-500 dark:text-dark-400 max-w-2xl mx-auto lg:mx-0"
             >
               Software engineer with{' '}
-              <span className="font-semibold text-dark-900 dark:text-white">
+              <span className="font-medium text-dark-900 dark:text-white">
                 {personalInfo.yearsOfExperience} years
               </span>{' '}
               of experience building complex, data-heavy web products.
             </motion.p>
 
-            <motion.div variants={item} className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            <motion.div variants={item} className="mt-10 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
               <a
                 href="#projects"
                 onClick={(e) => {
@@ -105,7 +109,7 @@ const Hero = () => {
                     target={url.startsWith('mailto:') ? undefined : '_blank'}
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="grid place-items-center w-10 h-10 rounded-xl text-dark-600 dark:text-dark-300 bg-dark-100/80 dark:bg-dark-800 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-900/30 transition-colors"
+                    className="grid place-items-center w-10 h-10 rounded-full text-dark-500 dark:text-dark-400 hover:text-dark-900 dark:hover:text-white hover:bg-dark-900/[0.05] dark:hover:bg-white/[0.08] transition-colors duration-300"
                   >
                     <Icon size={18} aria-hidden="true" />
                   </a>
@@ -114,21 +118,21 @@ const Hero = () => {
             </motion.ul>
           </div>
 
-          <motion.figure variants={item} className="order-first lg:order-last mx-auto">
+          <motion.figure variants={item} style={reduceMotion ? undefined : { scale: photoScale }} className="order-first lg:order-last mx-auto">
             <img
               src={profilePhoto}
               alt={`Portrait of ${personalInfo.name}`}
               width={720}
               height={720}
               fetchPriority="high"
-              className="w-40 h-40 sm:w-60 sm:h-60 lg:w-80 lg:h-80 object-cover rounded-[2rem] lg:rounded-[2.5rem] bg-dark-100 dark:bg-dark-800 ring-1 ring-black/5 dark:ring-white/10 shadow-[0_30px_60px_-30px_rgb(var(--tw-primary-500)/0.5)]"
+              className="w-40 h-40 sm:w-60 sm:h-60 lg:w-80 lg:h-80 object-cover rounded-[2rem] lg:rounded-[2.5rem] bg-dark-100 dark:bg-dark-800 ring-1 ring-black/[0.06] dark:ring-white/[0.08] shadow-[0_24px_48px_-28px_rgb(0_0_0/0.3)]"
             />
             <figcaption className="mt-4 text-center text-xs sm:text-sm text-dark-500 dark:text-dark-400">
               {personalInfo.location}
             </figcaption>
           </motion.figure>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 };

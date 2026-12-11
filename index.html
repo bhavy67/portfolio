@@ -45,7 +45,20 @@
     <meta name="twitter:image:alt" content="Bhavy Ladani — Product Engineer & Full Stack Developer" />
 
     <!-- Theme colour — matches Arctic primary -->
-    <meta name="theme-color" content="#0891B2" />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Apply the saved / system colour mode before first paint (mirrors context/ThemeProvider.tsx) -->
+    <script>
+      (function () {
+        try {
+          var m = localStorage.getItem('color-mode');
+          var dark = m === 'dark' || (m !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          var r = document.documentElement;
+          if (dark) r.classList.add('dark');
+          r.style.colorScheme = dark ? 'dark' : 'light';
+          localStorage.removeItem('theme');
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Preconnect to font origins so they don't block render -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

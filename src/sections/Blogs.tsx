@@ -41,7 +41,7 @@ const Meta = ({ post, latest = false }: { post: BlogPost; latest?: boolean }) =>
 );
 
 const cardBase =
-  'group relative overflow-hidden rounded-2xl bg-white dark:bg-dark-800/70 border border-dark-200 dark:border-dark-700/80 transition-[transform,box-shadow,border-color] duration-300 can-hover:hover:-translate-y-0.5 can-hover:hover:border-primary-400/60 dark:can-hover:hover:border-primary-500/40 can-hover:hover:shadow-[0_18px_40px_-22px_rgb(var(--tw-primary-500)/0.45)] motion-reduce:transform-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-500 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-white dark:has-[:focus-visible]:ring-offset-dark-900';
+  'group relative overflow-hidden rounded-2xl bg-white dark:bg-dark-800 border border-black/[0.06] dark:border-white/[0.08] transition-[box-shadow,border-color] duration-500 can-hover:hover:border-black/[0.1] dark:can-hover:hover:border-white/[0.14] can-hover:hover:shadow-[0_20px_50px_-26px_rgb(0_0_0/0.25)] dark:can-hover:hover:shadow-[0_20px_50px_-26px_rgb(0_0_0/0.9)] motion-reduce:transform-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-500 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-white dark:has-[:focus-visible]:ring-offset-black';
 
 // The link is stretched over the card, so the whole card is clickable
 // while its accessible name stays just the article title.

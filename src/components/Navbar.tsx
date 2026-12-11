@@ -185,7 +185,7 @@ const Navbar = () => {
       <motion.nav
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'glass shadow-lg py-3 nav:py-4'
+            ? 'glass py-3'
             : 'bg-transparent py-4 nav:py-6'
         }`}
         initial={{ y: -100 }}
@@ -203,11 +203,10 @@ const Navbar = () => {
                 <motion.a
                   key={link.name}
                   href={link.href}
-                  className="text-dark-700 dark:text-dark-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium transition-colors"
+                  className="text-sm text-dark-600 dark:text-dark-300 hover:text-dark-900 dark:hover:text-white transition-colors duration-300"
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
-                  whileHover={{ y: -2 }}
                   onClick={(e) => {
                     e.preventDefault();
                     scrollToSection(link.href);
@@ -221,7 +220,7 @@ const Navbar = () => {
                 href={personalInfo.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold border border-dark-200 dark:border-dark-700 bg-white/70 dark:bg-dark-800/70 text-dark-900 dark:text-white hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium bg-dark-900/[0.05] text-dark-900 dark:bg-white/[0.1] dark:text-white hover:bg-dark-900/[0.09] dark:hover:bg-white/[0.16] transition-colors duration-300"
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: navLinks.length * 0.1 }}
@@ -239,11 +238,11 @@ const Navbar = () => {
 
               <motion.button
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2.5 rounded-lg bg-dark-100 dark:bg-dark-800 text-dark-700 dark:text-dark-300 hover:bg-dark-200 dark:hover:bg-dark-700 transition-colors"
+                className="p-2 rounded-full bg-dark-900/[0.05] dark:bg-white/[0.08] text-dark-700 dark:text-dark-200 transition-colors"
                 whileTap={{ scale: 0.9 }}
                 aria-label={isOpen ? 'Close menu' : 'Open menu'}
               >
-                {isOpen ? <HiX className="w-6 h-6" /> : <HiMenu className="w-6 h-6" />}
+                {isOpen ? <HiX className="w-5 h-5" /> : <HiMenu className="w-5 h-5" />}
               </motion.button>
             </div>
           </div>
@@ -265,7 +264,7 @@ const Navbar = () => {
 
         {/* Menu Content */}
         <motion.div
-          className="absolute top-20 right-4 left-4 max-w-md mx-auto max-h-[calc(100vh-7rem)] overflow-y-auto glass rounded-2xl p-6 shadow-2xl"
+          className="absolute top-20 right-4 left-4 max-w-md mx-auto max-h-[calc(100vh-7rem)] overflow-y-auto glass !border rounded-3xl p-6 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.35)]"
           initial={{ opacity: 0, y: -20, scale: 0.95 }}
           animate={{
             opacity: isOpen ? 1 : 0,
@@ -298,7 +297,7 @@ const Navbar = () => {
               href={personalInfo.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-lg font-semibold bg-primary-600 text-on-primary hover:bg-primary-700 transition-colors"
+              className="mt-2 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full font-medium bg-primary-600 text-on-primary hover:bg-primary-700 transition-colors"
               onClick={() => setIsOpen(false)}
             >
               Résumé <FiArrowDown aria-hidden="true" />

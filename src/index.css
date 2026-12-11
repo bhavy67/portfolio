@@ -1,187 +1,157 @@
-/* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* Inter with the optical-size axis: large headings get the tighter "Display" cut automatically */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  /*
+   * Design tokens. Two palettes, one accent.
+   * Neutrals are true greys (no blue tint), tuned to read like system UI:
+   * light = white page, #F5F5F7 alternate surface, #1D1D1F ink;
+   * dark  = black page, #161617 alternate surface, #1D1D1F cards.
+   * The `dark-*` Tailwind scale reads these as "r g b" so opacity modifiers work.
+   */
   :root {
-    --color-primary: #7C3AED;
-    --color-accent: #A855F7;
-    --color-background: #FFFFFF;
-    --color-text: #1E293B;
+    --dark-50: 245 245 247;
+    --dark-100: 232 232 237;
+    --dark-200: 210 210 215;
+    --dark-300: 174 174 178;
+    --dark-400: 134 134 139;
+    --dark-500: 110 110 115;
+    --dark-600: 72 72 74;
+    --dark-700: 51 51 54;
+    --dark-800: 29 29 31;
+    --dark-900: 22 22 23;
+    --dark-950: 0 0 0;
 
-    /* Neutral scale (Tailwind slate) — the `dark-*` palette reads these */
-    --dark-50: 248 250 252;
-    --dark-100: 241 245 249;
-    --dark-200: 226 232 240;
-    --dark-300: 203 213 225;
-    --dark-400: 148 163 184;
-    --dark-500: 100 116 139;
-    --dark-600: 71 85 105;
-    --dark-700: 51 65 85;
-    --dark-800: 30 41 59;
-    --dark-900: 15 23 42;
-    --dark-950: 2 6 23;
-  }
+    /* The one accent. 600 is the light-mode accent, 400 the dark-mode one. */
+    --tw-primary-50: 240 246 255;
+    --tw-primary-100: 224 237 255;
+    --tw-primary-200: 191 218 255;
+    --tw-primary-300: 140 190 255;
+    --tw-primary-400: 41 151 255;
+    --tw-primary-500: 0 125 250;
+    --tw-primary-600: 0 113 227;
+    --tw-primary-700: 0 98 196;
+    --tw-primary-800: 0 77 156;
+    --tw-primary-900: 0 52 106;
+    --tw-primary-950: 0 31 64;
+    --on-primary: 255 255 255;
 
-  /* Mono themes (Ink / Chalk): true grays, no blue tint */
-  html.mono {
-    --dark-50: 250 250 250;
-    --dark-100: 245 245 245;
-    --dark-200: 229 229 229;
-    --dark-300: 212 212 212;
-    --dark-400: 163 163 163;
-    --dark-500: 115 115 115;
-    --dark-600: 82 82 82;
-    --dark-700: 38 38 38;
-    --dark-800: 23 23 23;
-    --dark-900: 15 15 15;
-    --dark-950: 8 8 8;
-  }
-
-  * {
-    @apply scroll-smooth;
-  }
-
-  body {
-    @apply font-sans antialiased;
-    @apply bg-white dark:bg-dark-950;
-    @apply text-dark-900 dark:text-dark-100;
-    @apply transition-colors duration-300;
-    @apply overflow-x-hidden;
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   html {
-    @apply scroll-smooth;
-    @apply overflow-x-hidden;
+    @apply scroll-smooth overflow-x-hidden;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply font-sans antialiased overflow-x-hidden;
+    @apply bg-white dark:bg-black;
+    @apply text-dark-800 dark:text-dark-100;
+    letter-spacing: -0.011em;
+  }
+
+  /* Headings: tighter tracking and a slightly lighter weight than "bold" — calm, not shouty */
+  h1, h2, h3 {
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  h1 {
+    letter-spacing: -0.035em;
+  }
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
-    background-color: var(--color-primary);
-    color: rgb(var(--on-primary));
+    background-color: rgb(var(--tw-primary-500) / 0.22);
   }
 
-  /* Custom Scrollbar */
+  :focus-visible {
+    outline-color: rgb(var(--tw-primary-500));
+  }
+
+  /* Quiet scrollbar: neutral, thin, no accent colour */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--dark-300)) transparent;
+  }
+  .dark * {
+    scrollbar-color: rgb(var(--dark-700)) transparent;
+  }
   ::-webkit-scrollbar {
-    @apply w-2;
+    width: 10px;
   }
-
   ::-webkit-scrollbar-track {
-    @apply bg-dark-100 dark:bg-dark-900;
+    background: transparent;
   }
-
   ::-webkit-scrollbar-thumb {
-    background-color: var(--color-primary);
-    @apply rounded-full;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-accent);
+    @apply rounded-full bg-dark-300 dark:bg-dark-700;
+    border: 3px solid transparent;
+    background-clip: content-box;
   }
 }
 
 @layer components {
-  /* Glassmorphism Effect */
+  /* Translucent material (navbar, sheets): heavy blur + saturation, hairline edge */
   .glass {
-    @apply bg-white/70 dark:bg-dark-900/70;
-    @apply backdrop-blur-lg backdrop-saturate-150;
-    @apply border border-white/20 dark:border-dark-700/50;
+    @apply bg-white/[0.72] dark:bg-black/[0.6];
+    @apply backdrop-blur-2xl backdrop-saturate-[1.8];
+    @apply border-b border-black/[0.06] dark:border-white/[0.08];
   }
 
-  /* Neumorphism Effect */
-  .neu-light {
-    box-shadow: 
-      8px 8px 16px rgba(0, 0, 0, 0.1),
-      -8px -8px 16px rgba(255, 255, 255, 0.9);
-  }
-
-  .neu-dark {
-    box-shadow: 
-      8px 8px 16px rgba(0, 0, 0, 0.4),
-      -8px -8px 16px rgba(255, 255, 255, 0.05);
-  }
-
-  /* Gradient Text */
+  /*
+   * Kept as a class name so the sections don't change, but no longer a rainbow:
+   * a solid ink colour with only a faint vertical falloff, the way large
+   * headings are lit on product pages.
+   */
   .gradient-text {
     @apply bg-clip-text text-transparent;
-    @apply bg-gradient-to-r from-primary-600 via-accent-600 to-primary-700;
+    background-image: linear-gradient(180deg, rgb(var(--dark-800)) 30%, rgb(var(--dark-600)) 100%);
+  }
+  .dark .gradient-text {
+    background-image: linear-gradient(180deg, #ffffff 30%, rgb(var(--dark-300)) 100%);
   }
 
-  /* Button Styles */
+  /* Buttons: pills, no shadows, no jumping. State changes are colour only. */
   .btn-primary {
-    @apply px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-medium text-sm sm:text-base;
+    @apply px-5 py-2.5 sm:px-6 sm:py-3 rounded-full font-medium text-sm sm:text-[15px];
     @apply bg-primary-600 text-on-primary;
-    @apply hover:bg-primary-700 active:bg-primary-800;
-    @apply transition-all duration-300;
-    @apply shadow-lg hover:shadow-xl;
-    @apply transform hover:-translate-y-0.5;
+    @apply can-hover:hover:bg-primary-500 active:bg-primary-700;
+    @apply transition-colors duration-300;
   }
 
   .btn-secondary {
-    @apply px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-medium text-sm sm:text-base;
-    @apply bg-transparent border-2 border-primary-600 text-primary-600;
-    @apply hover:bg-primary-600 hover:text-on-primary;
-    @apply transition-all duration-300;
+    @apply px-5 py-2.5 sm:px-6 sm:py-3 rounded-full font-medium text-sm sm:text-[15px];
+    @apply bg-dark-900/[0.05] text-dark-900 dark:bg-white/[0.1] dark:text-white;
+    @apply can-hover:hover:bg-dark-900/[0.09] dark:can-hover:hover:bg-white/[0.16];
+    @apply transition-colors duration-300;
   }
 
-  /* Section Container */
+  /* More air between sections: the page should breathe */
   .section-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24;
+    @apply max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-20 md:py-32;
   }
 
-  /* Card Styles */
+  /* Surfaces: hairline border, no drop shadow, no lift */
   .card {
     @apply bg-white dark:bg-dark-800;
-    @apply border border-dark-200 dark:border-dark-700;
-    @apply rounded-xl shadow-lg;
-    @apply transition-all duration-300;
-    @apply hover:shadow-2xl hover:-translate-y-1;
+    @apply border border-black/[0.06] dark:border-white/[0.08];
+    @apply rounded-3xl;
+    @apply transition-colors duration-300;
   }
 }
 
-@layer utilities {
-  /* Custom Animations */
-  .animate-gradient {
-    background-size: 200% 200%;
-    animation: gradient 8s ease infinite;
-  }
-
-  /* Text Gradient Animation */
-  .text-gradient-animate {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(
-      90deg,
-      var(--color-primary),
-      var(--color-accent),
-      var(--color-primary)
-    );
-    background-size: 200% auto;
-    animation: gradient 3s linear infinite;
-  }
-}
-
-/* ===== Mono themes ===== */
-
-/* Drain the few hardcoded hues (status dots, heart, loader, Spotify) */
-html.mono [class*="-green-"],
-html.mono [class*="-emerald-"],
-html.mono [class*="-cyan-"],
-html.mono [class*="-red-"],
-html.mono [class*="-yellow-"],
-html.mono [class*="1DB954"] {
-  filter: grayscale(1);
-}
-
-/* Images go black & white; colour comes back on hover */
-html.mono img {
-  filter: grayscale(1);
-  transition: filter 0.4s ease;
-}
-html.mono img:hover,
-html.mono .group:hover img {
-  filter: none;
+/* Theme change: a slow cross-fade of the whole page (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 450ms;
+  animation-timing-function: var(--ease-out-soft);
 }
 
 /* First-visit intro (components/Intro.tsx) */
